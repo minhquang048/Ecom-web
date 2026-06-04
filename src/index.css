@@ -1,0 +1,35 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-art-bg: #FDFCFB;
+  --color-art-dark: #1A1A1A;
+  --color-art-accent: #EA580C;
+  --color-art-accent-hover: #C2410C;
+  --color-art-border: #E5E1DA;
+  --color-art-secondary: #F5F2EF;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-verdana: "Verdana", sans-serif;
+}
+
+body {
+  background-color: #FDFCFB;
+  color: #1A1A1A;
+}
+
+/* Custom micro-interactions and styling for Artistic Flair */
+.art-gradient-bg {
+  background: linear-gradient(135deg, #D8D4CC 0%, #FDFCFB 100%);
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+

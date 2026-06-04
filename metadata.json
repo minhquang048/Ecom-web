@@ -1,0 +1,6 @@
+{
+  "name": "Maison Modern - Cửa hàng Thời trang",
+  "description": "Website E-commerce thời trang cao cấp, tối ưu trải nghiệm mua sắm trên mọi thiết bị.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

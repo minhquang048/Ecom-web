@@ -1,0 +1,93 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Products available in Maison Modern",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique product ID" },
+        "name": { "type": "string", "description": "Name of the product" },
+        "category": { "type": "string", "enum": ["clothing", "outfits", "accessories"] },
+        "categoryVietnamese": { "type": "string" },
+        "price": { "type": "number" },
+        "originalPrice": { "type": "number" },
+        "shortDescription": { "type": "string" },
+        "longDescription": { "type": "string" },
+        "image": { "type": "string" },
+        "secondaryImages": { "type": "array" },
+        "stars": { "type": "number" },
+        "stock": { "type": "number" },
+        "isFeatured": { "type": "boolean" },
+        "sizes": { "type": "array" },
+        "colors": { "type": "array" },
+        "material": { "type": "string" },
+        "instructions": { "type": "string" }
+      },
+      "required": ["id", "name", "category", "price", "image", "sizes", "colors", "stock"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Product review left by customers",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "author": { "type": "string" },
+        "rating": { "type": "number" },
+        "comment": { "type": "string" },
+        "date": { "type": "string" }
+      },
+      "required": ["id", "author", "rating", "comment", "date"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Customer profile containing shipping details",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "fullName": { "type": "string" },
+        "phone": { "type": "string" },
+        "address": { "type": "string" }
+      },
+      "required": ["email", "fullName", "phone", "address"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Order submitted by customer",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "date": { "type": "string" },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "shippingFee": { "type": "number" },
+        "discount": { "type": "number" },
+        "total": { "type": "number" },
+        "customerInfo": { "type": "object" },
+        "paymentMethod": { "type": "string", "enum": ["cod", "transfer", "ewallet"] },
+        "status": { "type": "string", "enum": ["pending", "processing", "shipping", "completed", "cancelled"] },
+        "statusVietnamese": { "type": "string" },
+        "userId": { "type": "string" },
+        "userEmail": { "type": "string" }
+      },
+      "required": ["id", "date", "items", "subtotal", "shippingFee", "total", "customerInfo", "paymentMethod", "status", "userEmail"]
+    }
+  },
+  "firestore": {
+    "products": {
+      "schema": "Product",
+      "description": "Collection of all e-commerce products"
+    },
+    "products/{productId}/reviews": {
+      "schema": "Review",
+      "description": "Subcollection of reviews for a product"
+    },
+    "customers": {
+      "schema": "Customer",
+      "description": "Collection of user profiles keyed by auth ID"
+    },
+    "orders": {
+      "schema": "Order",
+      "description": "Global list of orders placed by customers"
+    }
+  }
+}
